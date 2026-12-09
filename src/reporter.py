@@ -17,3 +17,12 @@ class DataFrameReporter:
         print('Количество дубликатов:', duplicates)
 
         print('Доля дубликатов:', format(duplicates / df.shape[0], self.percent_format))
+
+        print(df.describe(include='all' if self.include_all else None))
+        escapes = df.isna().sum().sum()
+        # выведите количество пропусков во всем датафрейме одним числом
+        print('Количество пропусков:', escapes)
+        
+        # выведите долю пропусков во всем датафрейме одним числом с плавающей точкой
+        # в формате float_format
+        print('Доля пропусков:', format(df.isna().mean(axis=None), self.float_format))
